@@ -465,7 +465,7 @@ public class GuiMainMenu extends GuiScreen {
 		this.drawGradientRect(0, 0, this.width, this.height, 0x50301070, 0x70301070);
 		this.drawGradientRect(0, 0, this.width, this.height, 0x30201050, 0x90201050);
 		this.drawCenteredString(this.fontRendererObj, "JAVA SMP CLIENT", this.width / 2, 12, 0xFFD7B5FF);
-		this.drawCenteredString(this.fontRendererObj, "PURPLE EDITION  •  d3m0n_8x", this.width / 2, 23, 0xFFB58AFF);
+		this.drawCenteredString(this.fontRendererObj, "PURPLE EDITION", this.width / 2, 23, 0xFFB58AFF);
 		this.mc.getTextureManager().bindTexture(MINECRAFT_TITLE_TEXTURES);
 		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 
