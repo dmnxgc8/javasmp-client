@@ -15,9 +15,6 @@ import java.util.ArrayList;
 
 public class ClickGuiScreen extends GuiScreen {
 
-    //I won't go into too much detail here but if you need help contact me on discord, reach out to me.
-    //Discord : isacofff
-
     private static final int PANEL_BG = 0xAA24134A;
     private static final int PANEL_OUTLINE = 0xFF9B6BFF;
     private static final int MODULE_ENABLED = 0xFF397BFF;
@@ -31,14 +28,18 @@ public class ClickGuiScreen extends GuiScreen {
 
     private final ArrayList<Panel> panels = new ArrayList<>();
 
-    public ClickGuiScreen() {
-        int x = 1;
-        int y = 1;
+    @Override
+    public void initGui() {
+        panels.clear();
+        int panelWidth = 128;
+        int gap = 8;
+        int totalWidth = Category.values().length * panelWidth + (Category.values().length - 1) * gap;
+        int x = Math.max(12, (this.width - totalWidth) / 2);
+        int y = 48;
 
         for (Category cat : Category.values()) {
-            //Cat :3
             panels.add(new Panel(cat, x, y));
-            x += 91;
+            x += panelWidth + gap;
         }
     }
 
@@ -80,13 +81,15 @@ public class ClickGuiScreen extends GuiScreen {
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
 
         this.drawDefaultBackground();
+        drawRect(0, 0, width, height, 0x66100625);
+        drawRect(0, 0, width, 38, 0xD0180D30);
+        drawRect(0, 37, width, 39, 0xFF397BFF);
+        fontRendererObj.drawString("JAVA SMP CLIENT", 14, 12, 0xFFFFFFFF);
+        fontRendererObj.drawString("MODS", width - fontRendererObj.getStringWidth("MODS") - 14, 12, 0xFFB58AFF);
 
         for (Panel panel : panels) {
             panel.draw(mouseX, mouseY);
         }
-
-        fontRendererObj.drawString("Java SMP Client", 6, height - 20, 0xFFB58AFF);
-        fontRendererObj.drawString("Credits: d3m0n_8x", 6, height - 10, 0xFFFFFFFF);
 
         super.drawScreen(mouseX, mouseY, partialTicks);
 
@@ -148,7 +151,7 @@ public class ClickGuiScreen extends GuiScreen {
 
     public class Panel {
         public Category category;
-        public int x, y, width = 90, height = 16;
+        public int x, y, width = 128, height = 20;
         public boolean dragging = false;
         public int dragX, dragY;
         public boolean open = true;
@@ -209,7 +212,7 @@ public class ClickGuiScreen extends GuiScreen {
 
             drawRect(x, y, x + width, y + height, PANEL_BG);
 
-            fontRendererObj.drawString(category.name(), x + 4, y + 4, TEXT_COLOR);
+            fontRendererObj.drawString(category.name().toUpperCase(), x + 6, y + 6, 0xFFFFFFFF);
 
             if (open) {
 
