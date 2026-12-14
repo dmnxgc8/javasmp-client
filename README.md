@@ -69,3 +69,20 @@ The source codes of EaglercraftXBungee and EaglercraftXVelocity are not included
 The `javasmp-client-custom` branch contains the custom client work. A GitHub Actions workflow builds the TeaVM web client and packages the offline HTML files. Open the repository's **Actions** tab and download the `Java-SMP-Client-Web` artifact from the latest successful **Build Java SMP Client** run.
 
 The generated HTML client still needs to be served from a web origin with the required browser isolation headers; opening the HTML directly with `file://` may not work in ChromeOS.
+
+
+### Current custom client modules
+
+Implemented on this branch:
+- Right Shift opens the module GUI.
+- Fullbright (existing module, retained).
+- NoParticles (blocks queued particle effects).
+- NoRain (hides rain and thunder weather strength).
+- NoHurtcam (disables the camera hurt tilt).
+- TNT Countdown (shows the nearest primed TNT fuse in seconds).
+
+The remaining requested modules are not implemented yet. In particular, protocol translation features such as ViaVersion Items/Entities require protocol-layer work and are not represented by placeholder toggles.
+
+### Build status
+
+The GitHub Actions workflow `.github/workflows/build-client.yml` is set up to compile the JavaScript client and package the offline HTML files. A successful workflow run and browser test are still required before calling the artifact tested or ready to play.
