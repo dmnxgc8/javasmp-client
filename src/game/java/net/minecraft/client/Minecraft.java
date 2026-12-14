@@ -1426,10 +1426,6 @@ public class Minecraft implements IThreadListener {
             boolean flag = Keyboard.getEventKeyState();
 
             if (flag) {
-                if (i == KeyboardConstants.KEY_RSHIFT && this.currentScreen == null) {
-                    this.displayGuiScreen(new ClickGuiScreen());
-                    continue;
-                }
                 if (i == 62 && this.entityRenderer != null) {
                     this.entityRenderer.switchUseShader();
                 }
@@ -1601,12 +1597,6 @@ public class Minecraft implements IThreadListener {
             if (!this.player.isSpectator()) {
                 this.player.dropItem(GuiScreen.isCtrlKeyDown());
             }
-        }
-
-        //I did the ClickGui like this, whatever works
-
-        while (this.gameSettings.keyBindClickGui.isPressed()) {
-            this.displayGuiScreen(new ClickGuiScreen());
         }
 
         boolean flag2 = this.gameSettings.chatVisibility != EntityPlayer.EnumChatVisibility.HIDDEN;
