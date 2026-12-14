@@ -18,6 +18,7 @@ import net.lax1dude.eaglercraft.EagUtils;
 import net.lax1dude.eaglercraft.HString;
 import net.lax1dude.eaglercraft.IOUtils;
 import net.lax1dude.eaglercraft.Keyboard;
+import net.lax1dude.eaglercraft.KeyboardConstants;
 import net.lax1dude.eaglercraft.Mouse;
 import net.lax1dude.eaglercraft.PauseMenuCustomizeState;
 import net.lax1dude.eaglercraft.futures.Executors;
