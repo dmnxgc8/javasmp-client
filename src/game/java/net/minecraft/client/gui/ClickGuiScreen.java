@@ -18,15 +18,15 @@ public class ClickGuiScreen extends GuiScreen {
     //I won't go into too much detail here but if you need help contact me on discord, reach out to me.
     //Discord : isacofff
 
-    private static final int PANEL_BG = 0x6688AADD;
-    private static final int PANEL_OUTLINE = 0x66AAD4FF;
-    private static final int MODULE_ENABLED = 0x66AAD4FF;
-    private static final int MODULE_DISABLED = 0x6688AADD;
+    private static final int PANEL_BG = 0xAA24134A;
+    private static final int PANEL_OUTLINE = 0xFF9B6BFF;
+    private static final int MODULE_ENABLED = 0xFF397BFF;
+    private static final int MODULE_DISABLED = 0xAA30204D;
     private static final int TEXT_COLOR = -1;
-    private static final int ACCENT_COLOR = 0x66CCE6FF;
+    private static final int ACCENT_COLOR = 0xFFB58AFF;
     private static final int PANEL_MOVE_SPEED = 15;
-    private static final int SLIDER_BG = 0x6699CCFF;
-    private static final int SLIDER_FILL = 0x667799BB;
+    private static final int SLIDER_BG = 0xAA30204D;
+    private static final int SLIDER_FILL = 0xFF397BFF;
     private static final int SLIDER_KNOB = -1;
 
     private final ArrayList<Panel> panels = new ArrayList<>();
@@ -84,6 +84,9 @@ public class ClickGuiScreen extends GuiScreen {
         for (Panel panel : panels) {
             panel.draw(mouseX, mouseY);
         }
+
+        fontRendererObj.drawString("Java SMP Client", 6, height - 20, 0xFFB58AFF);
+        fontRendererObj.drawString("Credits: d3m0n_8x", 6, height - 10, 0xFFFFFFFF);
 
         super.drawScreen(mouseX, mouseY, partialTicks);
 
