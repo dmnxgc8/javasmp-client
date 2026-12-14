@@ -4,6 +4,8 @@ import com.isacofff.clientbase.modules.features.ClickGui;
 import com.isacofff.clientbase.modules.features.ExampleModule;
 import com.isacofff.clientbase.modules.features.FullBright;
 import com.isacofff.clientbase.modules.features.NoParticles;
+import com.isacofff.clientbase.modules.features.NoRain;
+import com.isacofff.clientbase.modules.features.NoHurtcam;
 import com.isacofff.clientbase.Category;
 
 import java.util.ArrayList;
@@ -16,6 +18,8 @@ public class Manager {
     modules.add(new ClickGui());
     modules.add(new FullBright());
     modules.add(new NoParticles());
+    modules.add(new NoRain());
+    modules.add(new NoHurtcam());
     modules.add(new ExampleModule());
     }
 
