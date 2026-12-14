@@ -2864,6 +2864,9 @@ public abstract class World implements IBlockAccess {
 	 * Returns rain strength.
 	 */
 	public float getRainStrength(float delta) {
+        if (com.isacofff.clientbase.modules.features.NoRain.enabled) {
+            return 0.0F;
+        }
 		return this.prevRainingStrength + (this.rainingStrength - this.prevRainingStrength) * delta;
 	}
 
