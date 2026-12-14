@@ -62,3 +62,10 @@ This is eclipse-specific problem, just import it into IntelliJ as a Gradle proje
 If you are trying to use the desktop runtime on Linux, make sure you add the "desktopRuntime" folder to the `LD_LIBRARY_PATH` environment variable of the Java process. This should be done automatically by the Eclipse project's default run configuration, but it might not work properly on every system ~~or when the Eclipse project is imported into IntelliJ.~~
 
 The source codes of EaglercraftXBungee and EaglercraftXVelocity are not included here.
+
+
+## Java SMP Client build
+
+The `javasmp-client-custom` branch contains the custom client work. A GitHub Actions workflow builds the TeaVM web client and packages the offline HTML files. Open the repository's **Actions** tab and download the `Java-SMP-Client-Web` artifact from the latest successful **Build Java SMP Client** run.
+
+The generated HTML client still needs to be served from a web origin with the required browser isolation headers; opening the HTML directly with `file://` may not work in ChromeOS.
