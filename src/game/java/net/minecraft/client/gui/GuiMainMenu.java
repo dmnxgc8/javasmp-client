@@ -186,6 +186,7 @@ public class GuiMainMenu extends GuiScreen {
 
 		this.buttonList.add(new GuiButton(0, this.width / 2 - 100, j + 72 + 12, 98, 20, I18n.format("menu.options")));
 		this.buttonList.add(new GuiButton(4, this.width / 2 + 2, j + 72 + 12, 98, 20, I18n.format("Edit Profile")));
+		this.buttonList.add(new GuiButton(15, this.width / 2 - 100, j + 96 + 12, 200, 20, "Mods"));
 		this.buttonList.add(new GuiButtonLanguage(5, this.width / 2 - 124, j + 72 + 12));
 	}
 
@@ -223,6 +224,10 @@ public class GuiMainMenu extends GuiScreen {
 	protected void actionPerformed(GuiButton button) throws IOException {
 		if (button.id == 0) {
 			this.mc.displayGuiScreen(new GuiOptions(this, this.mc.gameSettings));
+		}
+
+		if (button.id == 15) {
+			this.mc.displayGuiScreen(new ClickGuiScreen());
 		}
 
 		if (button.id == 5) {
@@ -457,8 +462,10 @@ public class GuiMainMenu extends GuiScreen {
 		int i = 274;
 		int j = this.width / 2 - 137;
 		int k = 30;
-		this.drawGradientRect(0, 0, this.width, this.height, -2130706433, 16777215);
-		this.drawGradientRect(0, 0, this.width, this.height, 0, Integer.MIN_VALUE);
+		this.drawGradientRect(0, 0, this.width, this.height, 0x50301070, 0x70301070);
+		this.drawGradientRect(0, 0, this.width, this.height, 0x30201050, 0x90201050);
+		this.drawCenteredString(this.fontRendererObj, "JAVA SMP CLIENT", this.width / 2, 12, 0xFFD7B5FF);
+		this.drawCenteredString(this.fontRendererObj, "PURPLE EDITION  •  d3m0n_8x", this.width / 2, 23, 0xFFB58AFF);
 		this.mc.getTextureManager().bindTexture(MINECRAFT_TITLE_TEXTURES);
 		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 
