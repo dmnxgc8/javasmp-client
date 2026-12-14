@@ -97,6 +97,7 @@ public class GuiOptions extends GuiScreen {
 				I18n.format("options.resourcepack")));
 	/*	this.buttonList.add(new GuiButton(300, this.width / 2 + 5, this.height / 6 + 120 - 6, 150, 20,
 				I18n.format("options.misc"))); */
+		this.buttonList.add(new GuiButton(201, this.width / 2 - 100, this.height / 6 + 144, 200, 20, "Mods"));
 		this.buttonList.add(new GuiButton(200, this.width / 2 - 100, this.height / 6 + 168, I18n.format("gui.done")));
 	}
 
@@ -188,6 +189,10 @@ public class GuiOptions extends GuiScreen {
 			if (button.id == 103) {
 				this.mc.gameSettings.saveOptions();
 				this.mc.displayGuiScreen(new ScreenChatOptions(this, this.settings));
+			}
+
+			if (button.id == 201) {
+				this.mc.displayGuiScreen(new ClickGuiScreen());
 			}
 
 			if (button.id == 200) {
