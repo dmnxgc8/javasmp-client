@@ -54,10 +54,7 @@ public class GuiIngameMenu extends GuiScreen {
 				PauseMenuCustomizeState.icon_options_L_aspect, PauseMenuCustomizeState.icon_options_R,
 				PauseMenuCustomizeState.icon_options_R_aspect));
 		
-		GuiButton lanButton = this.addButton(new GuiButtonWithStupidIcons(7, this.width / 2 + 2, this.height / 4 + 96 + -16, 98, 20,
-				I18n.format("menu.shareToLan"), PauseMenuCustomizeState.icon_discord_L, PauseMenuCustomizeState.icon_discord_L_aspect,
-				PauseMenuCustomizeState.icon_discord_R, PauseMenuCustomizeState.icon_discord_R_aspect));
-		lanButton.enabled = false;
+		this.buttonList.add(new GuiButton(12, this.width / 2 + 2, this.height / 4 + 96 - 16, 98, 20, "Mods"));
 		
 		this.buttonList.add(new GuiButtonWithStupidIcons(5, this.width / 2 - 100, this.height / 4 + 48 + -16, 98, 20,
 				I18n.format("gui.advancements"), PauseMenuCustomizeState.icon_achievements_L,
@@ -68,12 +65,6 @@ public class GuiIngameMenu extends GuiScreen {
 				new GuiButtonWithStupidIcons(6, this.width / 2 + 2, this.height / 4 + 48 + -16, 98, 20, I18n.format("gui.stats"), PauseMenuCustomizeState.icon_statistics_L,
 						PauseMenuCustomizeState.icon_statistics_L_aspect, PauseMenuCustomizeState.icon_statistics_R,
 						PauseMenuCustomizeState.icon_statistics_R_aspect));
-		
-		if (PauseMenuCustomizeState.discordButtonMode != PauseMenuCustomizeState.DISCORD_MODE_NONE) {
-			lanButton.enabled = true;
-			lanButton.id = 8;
-			lanButton.displayString = "" + PauseMenuCustomizeState.discordButtonText;
-		}
 		
 		if (PauseMenuCustomizeState.serverInfoMode != PauseMenuCustomizeState.DISCORD_MODE_NONE) {
 			this.buttonList.add(new GuiButtonWithStupidIcons(9, this.width / 2 - 100, this.height / 4 + 72 + (byte)-16,
@@ -127,14 +118,6 @@ public class GuiIngameMenu extends GuiScreen {
 		case 6:
 			this.mc.displayGuiScreen(new GuiStats(this, this.mc.player.getStatFileWriter()));
 			break;
-		case 7:
-			throw new UnsupportedOperationException("LAN is not supported yet you eagler!");
-		case 8:
-			if (PauseMenuCustomizeState.discordButtonMode == PauseMenuCustomizeState.DISCORD_MODE_INVITE_URL
-					&& PauseMenuCustomizeState.discordInviteURL != null) {
-				EagRuntime.openLink(PauseMenuCustomizeState.discordInviteURL);
-			}
-			break;
 		case 9:
 			switch (PauseMenuCustomizeState.serverInfoMode) {
 			case PauseMenuCustomizeState.SERVER_INFO_MODE_EXTERNAL_URL:
@@ -167,6 +150,9 @@ public class GuiIngameMenu extends GuiScreen {
 			break;
 		case 11:
 			this.mc.displayGuiScreen(new GuiScreenNotifications(this));
+			break;
+		case 12:
+			this.mc.displayGuiScreen(new ClickGuiScreen());
 			break;
 		}
 	}
