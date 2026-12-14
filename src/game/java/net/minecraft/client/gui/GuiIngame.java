@@ -198,6 +198,25 @@ public class GuiIngame extends Gui {
 		}
 
 		this.renderMountHealth(scaledresolution);
+
+        if (com.isacofff.clientbase.modules.features.TNTCountdown.enabled && this.mc.world != null && this.mc.player != null) {
+            net.minecraft.entity.item.EntityTNTPrimed nearestTnt = null;
+            double nearestDistance = Double.MAX_VALUE;
+            for (net.minecraft.entity.Entity entity : this.mc.world.loadedEntityList) {
+                if (entity instanceof net.minecraft.entity.item.EntityTNTPrimed) {
+                    double distance = this.mc.player.getDistanceToEntity(entity);
+                    if (distance < nearestDistance) {
+                        nearestDistance = distance;
+                        nearestTnt = (net.minecraft.entity.item.EntityTNTPrimed) entity;
+                    }
+                }
+            }
+            if (nearestTnt != null) {
+                int seconds = (nearestTnt.getFuse() + 19) / 20;
+                fontrenderer.drawString("TNT: " + seconds + "s", 4, 4, 0xFFFF5555, true);
+            }
+        }
+
 		GlStateManager.disableBlend();
 
 		if (this.mc.player.getSleepTimer() > 0) {
