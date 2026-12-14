@@ -66,8 +66,10 @@ public class LayerElytra implements LayerRenderer<EntityLivingBase> {
 			GlStateManager.translate(0.0F, 0.0F, 0.125F);
 			this.modelElytra.setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale,
 					entitylivingbaseIn);
+			GlStateManager.color(0.78F, 0.52F, 1.0F, 1.0F);
 			this.modelElytra.render(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch,
 					scale);
+			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 
 			if (itemstack.isItemEnchanted()) {
 				LayerArmorBase.renderEnchantedGlint(this.renderPlayer, entitylivingbaseIn, this.modelElytra, limbSwing,
