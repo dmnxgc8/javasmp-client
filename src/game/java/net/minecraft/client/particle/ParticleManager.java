@@ -157,6 +157,9 @@ public class ParticleManager {
 	}
 
 	public void addEffect(Particle effect) {
+		if (com.isacofff.clientbase.modules.features.NoParticles.enabled) {
+			return;
+		}
 		this.queueEntityFX.add(effect);
 	}
 
