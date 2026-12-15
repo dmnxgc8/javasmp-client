@@ -401,7 +401,9 @@ async function initializeContext() {
 				eagWarn("Screen recording permission failed: {}", err);
 			}
 		});
-	});
+	}
+	recordButton.addEventListener("click", toggleScreenRecording);
+	window.addEventListener("java-smp-record-toggle", toggleScreenRecording);
 	
 	await initPlatformInput(eagruntimeImpl.platformInput);
 	
