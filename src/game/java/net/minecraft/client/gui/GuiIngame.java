@@ -10,6 +10,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import net.lax1dude.eaglercraft.EaglercraftRandom;
+import net.lax1dude.eaglercraft.Keyboard;
+import net.lax1dude.eaglercraft.KeyboardConstants;
 import net.lax1dude.eaglercraft.opengl.WorldRenderer;
 import net.lax1dude.eaglercraft.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.opengl.RealOpenGLEnums;
@@ -198,6 +200,39 @@ public class GuiIngame extends Gui {
 		}
 
 		this.renderMountHealth(scaledresolution);
+
+        if (this.mc.player != null) {
+            if (com.isacofff.clientbase.modules.features.FPSCounter.enabled) {
+                fontrenderer.drawString("FPS: " + Minecraft.getDebugFPS(), 4, 4, 0xFFFFFFFF, true);
+            }
+            if (com.isacofff.clientbase.modules.features.SpeedDisplay.enabled) {
+                double speed = Math.sqrt(this.mc.player.motionX * this.mc.player.motionX + this.mc.player.motionZ * this.mc.player.motionZ) * 20.0D;
+                fontrenderer.drawString(String.format(java.util.Locale.ROOT, "Speed: %.2f b/s", speed), 4, 16, 0xFFFFFFFF, true);
+            }
+            if (com.isacofff.clientbase.modules.features.CompassHUD.enabled) {
+                float yaw = this.mc.player.rotationYaw % 360.0F;
+                if (yaw < 0.0F) yaw += 360.0F;
+                String[] directions = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
+                String direction = directions[Math.round(yaw / 45.0F) % 8];
+                fontrenderer.drawString("Facing: " + direction, 4, 28, 0xFFFFFFFF, true);
+            }
+            if (com.isacofff.clientbase.modules.features.Keystrokes.enabled) {
+                int kx = 6;
+                int ky = j - 78;
+                int keyBg = 0xAA17191F;
+                int keyOn = 0xFF657FC4;
+                drawRect(kx + 22, ky, kx + 42, ky + 18, Keyboard.isKeyDown(KeyboardConstants.KEY_W) ? keyOn : keyBg);
+                drawRect(kx, ky + 20, kx + 20, ky + 38, Keyboard.isKeyDown(KeyboardConstants.KEY_A) ? keyOn : keyBg);
+                drawRect(kx + 22, ky + 20, kx + 42, ky + 38, Keyboard.isKeyDown(KeyboardConstants.KEY_S) ? keyOn : keyBg);
+                drawRect(kx + 44, ky + 20, kx + 64, ky + 38, Keyboard.isKeyDown(KeyboardConstants.KEY_D) ? keyOn : keyBg);
+                drawRect(kx + 22, ky + 40, kx + 42, ky + 58, Keyboard.isKeyDown(KeyboardConstants.KEY_SPACE) ? keyOn : keyBg);
+                fontrenderer.drawString("W", kx + 29, ky + 5, 0xFFFFFFFF);
+                fontrenderer.drawString("A", kx + 7, ky + 25, 0xFFFFFFFF);
+                fontrenderer.drawString("S", kx + 29, ky + 25, 0xFFFFFFFF);
+                fontrenderer.drawString("D", kx + 51, ky + 25, 0xFFFFFFFF);
+                fontrenderer.drawString("_", kx + 29, ky + 45, 0xFFFFFFFF);
+            }
+        }
 
         if (com.isacofff.clientbase.modules.features.TNTCountdown.enabled && this.mc.world != null && this.mc.player != null) {
             net.minecraft.entity.item.EntityTNTPrimed nearestTnt = null;
