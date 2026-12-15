@@ -87,6 +87,7 @@ public class ClickGuiScreen extends GuiScreen {
         int visibleBottom = panelY + panelHeight - 27;
 
         for (Module module : modules) {
+            if (!matchesSearch(module)) continue;
             int rowBottom = rowY + 24;
             if (rowBottom >= contentY + 29 && rowY <= visibleBottom) {
                 drawRect(contentX, rowY, contentX + contentWidth, rowBottom, module.isEnabled() ? 0xFF303A36 : PANEL);
@@ -128,7 +129,14 @@ public class ClickGuiScreen extends GuiScreen {
 
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
-        int searchX = panelX + sidebarWidth + 15 + (panelWidth - sidebarWidth - 28) - 122;\n        int searchY = panelY + 49 - 5;\n        if (mouseButton == 0 && mouseX >= searchX && mouseX <= searchX + 122 && mouseY >= searchY && mouseY <= searchY + 17) {\n            searchFocused = true;\n            return;\n        }\n        searchFocused = false;\n        if (mouseButton == 0 && mouseX >= panelX + 1 && mouseX <= panelX + sidebarWidth && mouseY >= panelY + 46) {
+        int searchX = panelX + sidebarWidth + 15 + (panelWidth - sidebarWidth - 28) - 122;
+        int searchY = panelY + 49 - 5;
+        if (mouseButton == 0 && mouseX >= searchX && mouseX <= searchX + 122 && mouseY >= searchY && mouseY <= searchY + 17) {
+            searchFocused = true;
+            return;
+        }
+        searchFocused = false;
+        if (mouseButton == 0 && mouseX >= panelX + 1 && mouseX <= panelX + sidebarWidth && mouseY >= panelY + 46) {
             int index = (mouseY - (panelY + 46)) / 25;
             if (index >= 0 && index < Category.values().length) {
                 selectedCategory = Category.values()[index];
@@ -144,6 +152,7 @@ public class ClickGuiScreen extends GuiScreen {
         int rowY = contentY + 34 - scrollOffset;
 
         for (Module module : modules) {
+            if (!matchesSearch(module)) continue;
             int rowBottom = rowY + 24;
             if (mouseX >= contentX && mouseX <= contentX + contentWidth && mouseY >= rowY && mouseY <= rowBottom) {
                 if (mouseButton == 1 || mouseX >= contentX + contentWidth - 28) {
@@ -182,7 +191,23 @@ public class ClickGuiScreen extends GuiScreen {
             mc.displayGuiScreen(null);
             return;
         }
+        if (searchFocused) {
+            if (keyCode == 14 && searchText.length() > 0) {
+                searchText = searchText.substring(0, searchText.length() - 1);
+                return;
+            }
+            if (typedChar >= 32 && typedChar < 127 && searchText.length() < 28) {
+                searchText += typedChar;
+                return;
+            }
+        }
         super.keyTyped(typedChar, keyCode);
+    }
+
+    private boolean matchesSearch(Module module) {
+        if (searchText.length() == 0) return true;
+        String query = searchText.toLowerCase();
+        return module.getName().toLowerCase().contains(query) || module.getDescription().toLowerCase().contains(query);
     }
 
     @Override
