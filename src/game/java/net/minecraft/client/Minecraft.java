@@ -1428,6 +1428,10 @@ public class Minecraft implements IThreadListener {
             if (flag && i == 54 && this.currentScreen == null) {
                 this.displayGuiScreen(new ClickGuiScreen());
             }
+            if (flag && i == 46 && this.currentScreen == null && com.isacofff.clientbase.Client.manager != null) {
+                com.isacofff.clientbase.modules.features.Zoom zoomModule = com.isacofff.clientbase.Client.manager.getModule(com.isacofff.clientbase.modules.features.Zoom.class);
+                if (zoomModule != null) zoomModule.toggle();
+            }
 
             if (flag) {
                 if (i == 62 && this.entityRenderer != null) {
