@@ -1,1 +1,9 @@
+pluginManagement {
+    repositories {
+        // Use Google's Maven Central mirror first to reduce CI failures from Maven Central rate limits.
+        maven { url 'https://maven-central-eu.storage-download.googleapis.com/maven2/' }
+        gradlePluginPortal()
+    }
+}
+
 rootProject.name = 'eaglercraft-workspace'
