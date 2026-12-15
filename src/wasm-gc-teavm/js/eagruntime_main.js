@@ -305,6 +305,102 @@ async function initializeContext() {
 	canvasElement.height = canvasH;
 	
 	parentElement.appendChild(canvasElement);
+
+	// Screen recording control: capture at the browser's native selected display size.
+	// getDisplayMedia must be called directly from this button's click handler.
+	const recordButton = document.createElement("button");
+	recordButton.type = "button";
+	recordButton.textContent = "● Record";
+	recordButton.setAttribute("aria-label", "Start screen recording");
+	recordButton.style.cssText = "position:absolute;top:12px;right:12px;z-index:20;padding:7px 11px;border:1px solid #596273;border-radius:5px;background:rgba(20,22,29,.94);color:#fff;font:600 12px sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);";
+	parentElement.appendChild(recordButton);
+
+	let screenRecorder = null;
+	let screenRecordChunks = [];
+	let screenRecordStream = null;
+	let screenRecordStartedAt = 0;
+
+	function setRecordButtonIdle() {
+		recordButton.textContent = "● Record";
+		recordButton.style.background = "rgba(20,22,29,.94)";
+		recordButton.style.borderColor = "#596273";
+		recordButton.setAttribute("aria-label", "Start screen recording");
+	}
+
+	recordButton.addEventListener("click", function() {
+		if (screenRecorder && screenRecorder.state !== "inactive") {
+			screenRecorder.stop();
+			return;
+		}
+		if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== "function" || typeof MediaRecorder === "undefined") {
+			recordButton.textContent = "Recording unavailable";
+			window.setTimeout(setRecordButtonIdle, 2200);
+			return;
+		}
+
+		// Keep this permission request directly inside the user click gesture.
+		navigator.mediaDevices.getDisplayMedia({ video: true, audio: true }).then(function(stream) {
+			screenRecordStream = stream;
+			screenRecordChunks = [];
+			let mimeType = "";
+			if (MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")) {
+				mimeType = "video/webm;codecs=vp9,opus";
+			} else if (MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")) {
+				mimeType = "video/webm;codecs=vp8,opus";
+			} else if (MediaRecorder.isTypeSupported("video/webm")) {
+				mimeType = "video/webm";
+			}
+			try {
+				screenRecorder = new MediaRecorder(stream, mimeType ? { mimeType: mimeType } : undefined);
+			} catch (err) {
+				stream.getTracks().forEach(function(track) { track.stop(); });
+				screenRecordStream = null;
+				setRecordButtonIdle();
+				eagWarn("Screen recording could not start: {}", err);
+				return;
+			}
+			screenRecordStartedAt = Date.now();
+			screenRecorder.addEventListener("dataavailable", function(evt) {
+				if (evt.data && evt.data.size > 0) screenRecordChunks.push(evt.data);
+			});
+			screenRecorder.addEventListener("stop", function() {
+				const blob = new Blob(screenRecordChunks, { type: screenRecorder.mimeType || "video/webm" });
+				if (blob.size > 0) {
+					const url = URL.createObjectURL(blob);
+					const link = document.createElement("a");
+					const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+					link.href = url;
+					link.download = "java-smp-recording-" + stamp + ".webm";
+					document.body.appendChild(link);
+					link.click();
+					link.remove();
+					window.setTimeout(function() { URL.revokeObjectURL(url); }, 60000);
+				}
+				if (screenRecordStream) screenRecordStream.getTracks().forEach(function(track) { track.stop(); });
+				screenRecordStream = null;
+				screenRecordChunks = [];
+				screenRecorder = null;
+				setRecordButtonIdle();
+			});
+			screenRecorder.addEventListener("error", function(evt) {
+				eagWarn("Screen recording error: {}", evt);
+			});
+			screenRecorder.start(1000);
+			recordButton.textContent = "■ Stop";
+			recordButton.style.background = "rgba(145,35,43,.96)";
+			recordButton.style.borderColor = "#e36b72";
+			recordButton.setAttribute("aria-label", "Stop screen recording");
+			const videoTrack = stream.getVideoTracks()[0];
+			if (videoTrack) videoTrack.addEventListener("ended", function() {
+				if (screenRecorder && screenRecorder.state !== "inactive") screenRecorder.stop();
+			});
+		}).catch(function(err) {
+			setRecordButtonIdle();
+			if (err && err.name !== "NotAllowedError" && err.name !== "AbortError") {
+				eagWarn("Screen recording permission failed: {}", err);
+			}
+		});
+	});
 	
 	await initPlatformInput(eagruntimeImpl.platformInput);
 	
