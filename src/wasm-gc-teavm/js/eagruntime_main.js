@@ -310,9 +310,10 @@ async function initializeContext() {
 	// getDisplayMedia must be called directly from this button's click handler.
 	const recordButton = document.createElement("button");
 	recordButton.type = "button";
-	recordButton.textContent = "● Record";
+	recordButton.textContent = "● RECORD";
+	recordButton.title = "Screen recording";
 	recordButton.setAttribute("aria-label", "Start screen recording");
-	recordButton.style.cssText = "position:absolute;top:12px;right:12px;z-index:20;padding:7px 11px;border:1px solid #596273;border-radius:5px;background:rgba(20,22,29,.94);color:#fff;font:600 12px sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);";
+	recordButton.style.cssText = "position:absolute;left:12px;bottom:12px;z-index:20;padding:7px 11px;border:1px solid #707782;border-radius:3px;background:rgba(17,19,23,.94);color:#fff;font:600 12px monospace;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);";
 	parentElement.appendChild(recordButton);
 
 	let screenRecorder = null;
