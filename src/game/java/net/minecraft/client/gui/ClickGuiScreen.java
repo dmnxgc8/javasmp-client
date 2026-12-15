@@ -26,6 +26,8 @@ public class ClickGuiScreen extends GuiScreen {
     private int panelX, panelY, panelWidth, panelHeight;
     private int sidebarWidth = 112;
     private int scrollOffset = 0;
+    private String searchText = "";
+    private boolean searchFocused = false;
 
     @Override
     public void initGui() {
@@ -34,6 +36,8 @@ public class ClickGuiScreen extends GuiScreen {
         panelX = (this.width - panelWidth) / 2;
         panelY = (this.height - panelHeight) / 2;
         scrollOffset = 0;
+        searchText = "";
+        searchFocused = false;
     }
 
     @Override
@@ -74,6 +78,9 @@ public class ClickGuiScreen extends GuiScreen {
         int contentWidth = panelWidth - sidebarWidth - 28;
         fontRendererObj.drawString(selectedCategory.name().toUpperCase() + " MODULES", contentX, contentY, WHITE);
         fontRendererObj.drawString("Left click: toggle     Right click: settings", contentX, contentY + 14, MUTED);
+        drawRect(contentX + contentWidth - 122, contentY - 5, contentX + contentWidth, contentY + 12, searchFocused ? 0xFF343A43 : PANEL_ALT);
+        String searchLabel = searchText.length() == 0 ? "Search modules..." : searchText;
+        fontRendererObj.drawString(searchLabel, contentX + contentWidth - 116, contentY, searchText.length() == 0 ? MUTED : WHITE);
 
         ArrayList<Module> modules = Client.manager == null ? new ArrayList<Module>() : Client.manager.getModulesByCategory(selectedCategory);
         int rowY = contentY + 34 - scrollOffset;
@@ -121,7 +128,7 @@ public class ClickGuiScreen extends GuiScreen {
 
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
-        if (mouseButton == 0 && mouseX >= panelX + 1 && mouseX <= panelX + sidebarWidth && mouseY >= panelY + 46) {
+        int searchX = panelX + sidebarWidth + 15 + (panelWidth - sidebarWidth - 28) - 122;\n        int searchY = panelY + 49 - 5;\n        if (mouseButton == 0 && mouseX >= searchX && mouseX <= searchX + 122 && mouseY >= searchY && mouseY <= searchY + 17) {\n            searchFocused = true;\n            return;\n        }\n        searchFocused = false;\n        if (mouseButton == 0 && mouseX >= panelX + 1 && mouseX <= panelX + sidebarWidth && mouseY >= panelY + 46) {
             int index = (mouseY - (panelY + 46)) / 25;
             if (index >= 0 && index < Category.values().length) {
                 selectedCategory = Category.values()[index];
