@@ -557,8 +557,8 @@ public class ItemRenderer {
 			bufferbuilder.begin(7, DefaultVertexFormats.POSITION_TEX);
 			bufferbuilder.pos(-0.5D, -0.5D, -0.5D).tex((double) f2, (double) f4).endVertex();
 			bufferbuilder.pos(0.5D, -0.5D, -0.5D).tex((double) f1, (double) f4).endVertex();
-			bufferbuilder.pos(0.5D, 0.5D, -0.5D).tex((double) f1, (double) f3).endVertex();
-			bufferbuilder.pos(-0.5D, 0.5D, -0.5D).tex((double) f2, (double) f3).endVertex();
+			bufferbuilder.pos(0.5D, 0.05D, -0.5D).tex((double) f1, (double) f3).endVertex();
+			bufferbuilder.pos(-0.5D, 0.05D, -0.5D).tex((double) f2, (double) f3).endVertex();
 			tessellator.draw();
 			GlStateManager.popMatrix();
 		}
