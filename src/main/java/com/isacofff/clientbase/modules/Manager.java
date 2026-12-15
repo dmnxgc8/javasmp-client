@@ -7,6 +7,12 @@ import com.isacofff.clientbase.modules.features.NoParticles;
 import com.isacofff.clientbase.modules.features.NoRain;
 import com.isacofff.clientbase.modules.features.NoHurtcam;
 import com.isacofff.clientbase.modules.features.TNTCountdown;
+import com.isacofff.clientbase.modules.features.FPSCounter;
+import com.isacofff.clientbase.modules.features.Keystrokes;
+import com.isacofff.clientbase.modules.features.SpeedDisplay;
+import com.isacofff.clientbase.modules.features.CompassHUD;
+import com.isacofff.clientbase.modules.features.Zoom;
+import com.isacofff.clientbase.modules.features.NoDynamicFOV;
 import com.isacofff.clientbase.Category;
 
 import java.util.ArrayList;
@@ -23,6 +29,12 @@ public class Manager {
     modules.add(new NoHurtcam());
     modules.add(new TNTCountdown());
     modules.add(new ExampleModule());
+    modules.add(new FPSCounter());
+    modules.add(new Keystrokes());
+    modules.add(new SpeedDisplay());
+    modules.add(new CompassHUD());
+    modules.add(new Zoom());
+    modules.add(new NoDynamicFOV());
     }
 
     public void onTick() {
