@@ -130,7 +130,7 @@ public abstract class Render<T extends Entity> {
 		GlStateManager.pushMatrix();
 		GlStateManager.translate((float) x, (float) y, (float) z);
 		float f = entity.width * 1.4F;
-		GlStateManager.scale(f, f, f);
+		GlStateManager.scale(f, f * 0.6F, f);
 		Tessellator tessellator = Tessellator.getInstance();
 		WorldRenderer bufferbuilder = tessellator.getBuffer();
 		float f1 = 0.5F;
