@@ -1425,6 +1425,10 @@ public class Minecraft implements IThreadListener {
 
             boolean flag = Keyboard.getEventKeyState();
 
+            if (flag && i == 54 && this.currentScreen == null) {
+                this.displayGuiScreen(new ClickGuiScreen());
+            }
+
             if (flag) {
                 if (i == 62 && this.entityRenderer != null) {
                     this.entityRenderer.switchUseShader();
