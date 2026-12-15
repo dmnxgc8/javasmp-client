@@ -13,6 +13,7 @@ import com.isacofff.clientbase.modules.features.SpeedDisplay;
 import com.isacofff.clientbase.modules.features.CompassHUD;
 import com.isacofff.clientbase.modules.features.Zoom;
 import com.isacofff.clientbase.modules.features.NoDynamicFOV;
+import com.isacofff.clientbase.modules.features.PerformanceMode;
 import com.isacofff.clientbase.Category;
 
 import java.util.ArrayList;
@@ -35,6 +36,7 @@ public class Manager {
     modules.add(new CompassHUD());
     modules.add(new Zoom());
     modules.add(new NoDynamicFOV());
+    modules.add(new PerformanceMode());
     }
 
     public void onTick() {
