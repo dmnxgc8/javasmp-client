@@ -1,6 +1,7 @@
 package net.minecraft.client.gui;
 
 import java.io.IOException;
+import org.teavm.jso.JSBody;
 import net.minecraft.client.gui.chat.NarratorChatListener;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
@@ -16,6 +17,9 @@ public class ScreenChatOptions extends GuiScreen {
 	private final GameSettings game_settings;
 	private String chatTitle;
 	private GuiOptionButton field_193025_i;
+
+	@JSBody(script = "window.dispatchEvent(new Event('java-smp-record-toggle'));")
+	private static native void toggleBrowserRecording();
 
 	public ScreenChatOptions(GuiScreen parentScreenIn, GameSettings gameSettingsIn) {
 		this.parentScreen = parentScreenIn;
@@ -46,7 +50,8 @@ public class ScreenChatOptions extends GuiScreen {
 			++i;
 		}
 
-		this.buttonList.add(new GuiButton(200, this.width / 2 - 100, this.height / 6 + 144, I18n.format("gui.done")));
+		this.buttonList.add(new GuiButton(201, this.width / 2 - 100, this.height / 6 + 144, "● START / STOP RECORDING"));
+		this.buttonList.add(new GuiButton(200, this.width / 2 - 100, this.height / 6 + 168, I18n.format("gui.done")));
 	}
 
 	protected void keyTyped(char typedChar, int keyCode) throws IOException {
@@ -63,6 +68,10 @@ public class ScreenChatOptions extends GuiScreen {
 				GameSettings.Options option = ((GuiOptionButton) button).returnEnumOptions();
 				this.game_settings.setOptionValue(option, 1);
 				button.displayString = this.game_settings.getKeyBinding(option);
+			}
+
+			if (button.id == 201) {
+				toggleBrowserRecording();
 			}
 
 			if (button.id == 200) {
@@ -91,6 +100,7 @@ public class ScreenChatOptions extends GuiScreen {
 	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
 		this.drawDefaultBackground();
 		this.drawCenteredString(this.fontRendererObj, this.chatTitle, this.width / 2, 20, 16777215);
+		this.drawCenteredString(this.fontRendererObj, "Browser permission is requested when recording starts", this.width / 2, this.height / 6 + 140, 0xFFB8B8B8);
 		super.drawScreen(mouseX, mouseY, partialTicks);
 	}
 
