@@ -15,15 +15,15 @@ import java.util.ArrayList;
 
 public class ClickGuiScreen extends GuiScreen {
 
-    private static final int PANEL_BG = 0xAA24134A;
-    private static final int PANEL_OUTLINE = 0xFF9B6BFF;
-    private static final int MODULE_ENABLED = 0xFF397BFF;
-    private static final int MODULE_DISABLED = 0xAA30204D;
+    private static final int PANEL_BG = 0xE8171922;
+    private static final int PANEL_OUTLINE = 0xFF596273;
+    private static final int MODULE_ENABLED = 0xFF6E83C9;
+    private static final int MODULE_DISABLED = 0xCC252A35;
     private static final int TEXT_COLOR = -1;
-    private static final int ACCENT_COLOR = 0xFFB58AFF;
+    private static final int ACCENT_COLOR = 0xFFD6DCE8;
     private static final int PANEL_MOVE_SPEED = 15;
-    private static final int SLIDER_BG = 0xAA30204D;
-    private static final int SLIDER_FILL = 0xFF397BFF;
+    private static final int SLIDER_BG = 0xFF343B49;
+    private static final int SLIDER_FILL = 0xFF879CE8;
     private static final int SLIDER_KNOB = -1;
 
     private final ArrayList<Panel> panels = new ArrayList<>();
@@ -31,7 +31,7 @@ public class ClickGuiScreen extends GuiScreen {
     @Override
     public void initGui() {
         panels.clear();
-        int panelWidth = 128;
+        int panelWidth = 150;
         int gap = 8;
         int totalWidth = Category.values().length * panelWidth + (Category.values().length - 1) * gap;
         int x = Math.max(12, (this.width - totalWidth) / 2);
@@ -82,10 +82,10 @@ public class ClickGuiScreen extends GuiScreen {
 
         this.drawDefaultBackground();
         drawRect(0, 0, width, height, 0x66100625);
-        drawRect(0, 0, width, 38, 0xD0180D30);
-        drawRect(0, 37, width, 39, 0xFF397BFF);
-        fontRendererObj.drawString("JAVA SMP CLIENT", 14, 12, 0xFFFFFFFF);
-        fontRendererObj.drawString("MODS", width - fontRendererObj.getStringWidth("MODS") - 14, 12, 0xFFB58AFF);
+        drawRect(0, 0, width, 38, 0xE812141B);
+        drawRect(0, 37, width, 39, 0xFF879CE8);
+        fontRendererObj.drawString("JAVA SMP CLIENT  /  MODULES", 14, 12, 0xFFFFFFFF);
+        fontRendererObj.drawString("RIGHT SHIFT", width - fontRendererObj.getStringWidth("RIGHT SHIFT") - 14, 12, 0xFFD6DCE8);
 
         for (Panel panel : panels) {
             panel.draw(mouseX, mouseY);
@@ -151,7 +151,7 @@ public class ClickGuiScreen extends GuiScreen {
 
     public class Panel {
         public Category category;
-        public int x, y, width = 128, height = 20;
+        public int x, y, width = 150, height = 22;
         public boolean dragging = false;
         public int dragX, dragY;
         public boolean open = true;
