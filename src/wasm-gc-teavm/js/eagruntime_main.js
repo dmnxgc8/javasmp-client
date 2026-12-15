@@ -313,7 +313,7 @@ async function initializeContext() {
 	recordButton.textContent = "● RECORD";
 	recordButton.title = "Screen recording";
 	recordButton.setAttribute("aria-label", "Start screen recording");
-	recordButton.style.cssText = "position:absolute;left:12px;bottom:12px;z-index:20;padding:7px 11px;border:1px solid #707782;border-radius:3px;background:rgba(17,19,23,.94);color:#fff;font:600 12px monospace;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);";
+	recordButton.style.cssText = "position:absolute;left:12px;bottom:12px;z-index:20;padding:10px 14px;border:2px solid #aab2bf;border-radius:3px;background:rgba(17,19,23,.98);color:#fff;font:700 13px monospace;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.55);";
 	parentElement.appendChild(recordButton);
 
 	let screenRecorder = null;
@@ -328,7 +328,7 @@ async function initializeContext() {
 		recordButton.setAttribute("aria-label", "Start screen recording");
 	}
 
-	recordButton.addEventListener("click", function() {
+	function toggleScreenRecording() {
 		if (screenRecorder && screenRecorder.state !== "inactive") {
 			screenRecorder.stop();
 			return;
