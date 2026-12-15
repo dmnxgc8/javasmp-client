@@ -385,7 +385,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 
 			if (useFOVSetting) {
 				f = this.mc.gameSettings.fovSetting;
-				f = f * (this.fovModifierHandPrev + (this.fovModifierHand - this.fovModifierHandPrev) * partialTicks);
+				if (!com.isacofff.clientbase.modules.features.NoDynamicFOV.enabled) {
+                    f = f * (this.fovModifierHandPrev + (this.fovModifierHand - this.fovModifierHandPrev) * partialTicks);
+                }
 			}
 
 			if (entity instanceof EntityLivingBase && ((EntityLivingBase) entity).getHealth() <= 0.0F) {
@@ -400,6 +402,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 				f = f * 60.0F / 70.0F;
 			}
 
+			if (com.isacofff.clientbase.modules.features.Zoom.enabled) {
+                f *= 0.25F;
+            }
 			return f;
 		}
 	}
