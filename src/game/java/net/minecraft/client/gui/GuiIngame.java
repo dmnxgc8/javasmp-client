@@ -73,6 +73,9 @@ public class GuiIngame extends Gui {
 	/** ChatGUI instance that retains all previous chat data */
 	private final GuiNewChat persistantChatGUI;
 	private int updateCounter;
+	private int lastCustomHudUpdate = -1;
+	private String cachedSpeedText = "Speed: 0.00 b/s";
+	private String cachedTntText = null;
 
 	/** The string specifying which record music is playing */
 	private String recordPlaying = "";
@@ -156,7 +159,31 @@ public class GuiIngame extends Gui {
 		this.titleFadeOut = 20;
 	}
 
+	private void updateCustomHudCache() {
+		if (this.lastCustomHudUpdate == this.updateCounter) return;
+		this.lastCustomHudUpdate = this.updateCounter;
+		if (this.mc.player == null) return;
+		double speed = Math.sqrt(this.mc.player.motionX * this.mc.player.motionX + this.mc.player.motionZ * this.mc.player.motionZ) * 20.0D;
+		this.cachedSpeedText = "Speed: " + (Math.round(speed * 100.0D) / 100.0D) + " b/s";
+		this.cachedTntText = null;
+		if (com.isacofff.clientbase.modules.features.TNTCountdown.enabled && this.mc.world != null) {
+			net.minecraft.entity.item.EntityTNTPrimed nearestTnt = null;
+			double nearestDistance = Double.MAX_VALUE;
+			for (net.minecraft.entity.Entity entity : this.mc.world.loadedEntityList) {
+				if (entity instanceof net.minecraft.entity.item.EntityTNTPrimed) {
+					double distance = this.mc.player.getDistanceToEntity(entity);
+					if (distance < nearestDistance) {
+						nearestDistance = distance;
+						nearestTnt = (net.minecraft.entity.item.EntityTNTPrimed) entity;
+					}
+				}
+			}
+			if (nearestTnt != null) this.cachedTntText = "TNT: " + ((nearestTnt.getFuse() + 19) / 20) + "s";
+		}
+	}
+
 	public void renderGameOverlay(float partialTicks) {
+		this.updateCustomHudCache();
 		ScaledResolution scaledresolution = mc.scaledResolution;
 		int i = scaledresolution.getScaledWidth();
 		int j = scaledresolution.getScaledHeight();
@@ -206,8 +233,7 @@ public class GuiIngame extends Gui {
                 fontrenderer.drawString("FPS: " + Minecraft.getDebugFPS(), 4, 4, 0xFFFFFFFF, true);
             }
             if (com.isacofff.clientbase.modules.features.SpeedDisplay.enabled) {
-                double speed = Math.sqrt(this.mc.player.motionX * this.mc.player.motionX + this.mc.player.motionZ * this.mc.player.motionZ) * 20.0D;
-                fontrenderer.drawString(String.format(java.util.Locale.ROOT, "Speed: %.2f b/s", speed), 4, 16, 0xFFFFFFFF, true);
+                fontrenderer.drawString(this.cachedSpeedText, 4, 16, 0xFFFFFFFF, true);
             }
             if (com.isacofff.clientbase.modules.features.CompassHUD.enabled) {
                 float yaw = this.mc.player.rotationYaw % 360.0F;
@@ -234,22 +260,8 @@ public class GuiIngame extends Gui {
             }
         }
 
-        if (com.isacofff.clientbase.modules.features.TNTCountdown.enabled && this.mc.world != null && this.mc.player != null) {
-            net.minecraft.entity.item.EntityTNTPrimed nearestTnt = null;
-            double nearestDistance = Double.MAX_VALUE;
-            for (net.minecraft.entity.Entity entity : this.mc.world.loadedEntityList) {
-                if (entity instanceof net.minecraft.entity.item.EntityTNTPrimed) {
-                    double distance = this.mc.player.getDistanceToEntity(entity);
-                    if (distance < nearestDistance) {
-                        nearestDistance = distance;
-                        nearestTnt = (net.minecraft.entity.item.EntityTNTPrimed) entity;
-                    }
-                }
-            }
-            if (nearestTnt != null) {
-                int seconds = (nearestTnt.getFuse() + 19) / 20;
-                fontrenderer.drawString("TNT: " + seconds + "s", 4, 4, 0xFFFF5555, true);
-            }
+        if (this.cachedTntText != null) {
+            fontrenderer.drawString(this.cachedTntText, 4, 4, 0xFFFF5555, true);
         }
 
 		GlStateManager.disableBlend();
